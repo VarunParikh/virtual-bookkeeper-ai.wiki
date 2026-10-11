@@ -87,6 +87,8 @@ Manual sorting is tedious, and existing solutions present two significant trade-
 * **Step 2 (Commit & Organize):** Batch file relocations with:
   * Collision Resolution: Append numeric suffixes (`_1`, `_2`) if identical filenames exist in target folder. Never overwrite.
   * Session Logging: Write atomic operation logs (`session_id`, `timestamp`, `original_path`, `moved_path`) to `.custom_organizer_history.json`.
+* **Optional Online Fallback:** If the filename is generic and local extraction returns no text, users may enable online lookup. The app sends only the basename (not its directory or file contents) to DuckDuckGo, uses returned public snippets as unverified context for local classification, and leaves the proposed move in the review stage. The option is off by default.
+
 
 ### 5.5 One-Click Undo & Directory Pruning
 * Load previous active session from the manifest.
